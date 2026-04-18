@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3 uid="uid://b1mariodemolevel1"]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="6_hud"]
+[ext_resource type="Texture2D" path="res://assets/player.png" id="7_player_tex"]
+
+[sub_resource type="RectangleShape2D" id="Shape_player"]
+size = Vector2(10, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_coin"]
+font_size = 16
+font_color = Color(1, 1, 1, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_message"]
+font_size = 32
+font_color = Color(1, 1, 0.2, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Sky" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -400.0
+offset_right = 2200.0
+offset_bottom = 500.0
+color = Color(0.45, 0.72, 0.98, 1)
+mouse_filter = 2
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(128, 192)
+zoom = Vector2(4, 4)
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(40, 220)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("7_player_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("Shape_player")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("6_hud")
+
+[node name="CoinLabel" type="Label" parent="HUD"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 400.0
+offset_bottom = 40.0
+text = "LEVEL 1   COINS: 0"
+label_settings = SubResource("LabelSettings_coin")
+
+[node name="MessageLabel" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -40.0
+offset_right = 200.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+text = ""
+label_settings = SubResource("LabelSettings_message")
+horizontal_alignment = 1
+vertical_alignment = 1

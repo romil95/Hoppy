@@ -1,0 +1,18 @@
+# Godot editor state (not needed to run)
+.godot/editor/
+
+# Claude Code settings
+.claude/
+
+# Scratch / test scripts
+test_*.gd
+
+# Godot executable (too large for git)
+*.exe
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Export presets (may contain signing keys)
+export_presets.cfg
