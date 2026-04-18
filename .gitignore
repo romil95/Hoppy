@@ -14,5 +14,5 @@ test_*.gd
 Thumbs.db
 .DS_Store
 
-# Export presets (may contain signing keys)
-export_presets.cfg
+# Build output (large exe — distribute via GitHub Releases instead)
+build/
